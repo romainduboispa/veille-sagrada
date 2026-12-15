@@ -23,7 +23,7 @@ JS = r"""
 async () => {
   const CIBLES = {
     'December 2026': ['31/12/2026'],
-    'January 2027':  ['01/01/2027', '02/01/2027','08/01/2027']],
+    'January 2027':  ['01/01/2027', '02/01/2027'],
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const visibles = sel => [...document.querySelectorAll(sel)].filter(e => {
@@ -101,7 +101,8 @@ async def verifier(browser, nom: str, url: str, slug: str):
                 f.write(await page.content())
         except Exception:
             pass
-        print(f"[{nom}] ATTENTION : calendrier non lu ({type(e).__name__})")
+        msg = str(e).splitlines()[0][:300] if str(e) else ""
+        print(f"[{nom}] ATTENTION : calendrier non lu ({type(e).__name__}: {msg})")
         return None
     finally:
         await page.close()
