@@ -108,7 +108,7 @@ async def main() -> int:
 
     libres = [k for k, v in res.items() if v is True]
     if libres:
-        notifier(f"Place dispo le {', '.join(libres)} -> {URL}")
+        notifier(f" GIT - Place dispo le {', '.join(libres)} -> {URL}")
         print("Notification envoyée :", libres)
     return 0
 
