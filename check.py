@@ -85,7 +85,9 @@ async def main() -> int:
         )
         await page.goto(URL, wait_until="domcontentloaded", timeout=60000)
         try:
-            await page.wait_for_selector(".CalendarMonth_caption", timeout=45000)
+            # "attached" : le calendrier garde des mois cachés (invisibles) avant le mois affiché,
+            # attendre la visibilité du premier élément trouvé échouait.
+            await page.wait_for_selector("div[data-date-id]", state="attached", timeout=45000)
         except Exception:
             # Diagnostic : capture d'écran + HTML pour voir ce que GitHub reçoit
             await page.screenshot(path="debug.png", full_page=True)
