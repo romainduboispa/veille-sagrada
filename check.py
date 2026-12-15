@@ -17,7 +17,7 @@ JS = r"""
 async () => {
   const CIBLES = {
     'December 2026': ['31/12/2026'],
-    'January 2027':  ['01/01/2027', '02/01/2027'],
+    'January 2027':  ['01/01/2027', '02/01/2027','08/01/2027'],
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const visibles = sel => [...document.querySelectorAll(sel)].filter(e => {
