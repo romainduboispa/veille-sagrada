@@ -1,7 +1,7 @@
 name: veille-sagrada
 
 on:
-workflow_dispatch:  
+  workflow_dispatch:  
 #  schedule:
 #    - cron: "*/10 * * * *"   # toutes les 5 min (GitHub peut retarder de 5 à 20 min)
 #  workflow_dispatch:         # bouton "Run workflow" pour tester à la main
